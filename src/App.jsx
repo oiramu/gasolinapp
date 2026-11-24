@@ -141,8 +141,9 @@ export default function App() {
 
           {/* Celular: mejor precio y leyenda apilados en una columna abajo, así la altura de una empuja
               a la otra y nunca se tapan; right-16 deja libre la columna de zoom y ubicación del mapa.
-              Escritorio (sm:contents): cada uno en su propia posición. */}
-          <div data-testid="map-dock" className="pointer-events-none absolute left-4 right-16 bottom-6 z-[400] flex flex-col items-start gap-3 sm:contents">
+              Desde 1024 px (lg:contents) cada uno en su propia posición: entre 640 y ~930 px la tarjeta
+              centrada alcanzaba a la leyenda, así que la columna se mantiene hasta lg. */}
+          <div data-testid="map-dock" className="pointer-events-none absolute left-4 right-16 bottom-6 z-[400] flex flex-col items-start gap-3 lg:contents">
             {!panelOpen && (
               <BestPriceCard
                 station={bestStation}

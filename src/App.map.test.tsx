@@ -154,6 +154,9 @@ describe('Mejor precio y leyenda en el celular (S0.2)', () => {
     expect(legend).toHaveTextContent('Visor')
     // La causa del bug: la tarjeta adivinaba la altura de la leyenda con bottom-[80px]/bottom-[240px]
     expect(card?.className).not.toMatch(/(^|\s)bottom-\[/)
+    // Apiladas hasta 1024 px: entre 640 y ~930 px la tarjeta centrada alcanzaba a la leyenda
+    expect(dock.className).toMatch(/(^|\s)lg:contents(\s|$)/)
+    expect(dock.className).not.toMatch(/(^|\s)sm:contents(\s|$)/)
   })
 })
 
@@ -174,6 +177,17 @@ describe('Tarjeta "Mejor precio" de alto fijo', () => {
 })
 
 describe('Compartir desde "Mejor precio" (3.3)', () => {
+  // El precio de prueba se confirmó el 13 nov: con la fecha real, pasado unos días sería "viejo" y la
+  // app mostraría el oficial. Se fija el reloj para que el test no dependa del día en que se corre.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(Date.parse('2026-11-14T15:00:00Z'))
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('sin hoja nativa (escritorio) abre WhatsApp con el precio y el enlace directo a la estación', async () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null)
     const user = renderApp()
