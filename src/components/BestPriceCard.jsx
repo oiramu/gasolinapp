@@ -11,9 +11,9 @@ import { ShareStationButton } from '@/features/share/ui/ShareStationButton'
 
 const SIX_HOURS = 6 * 60 * 60 * 1000
 
-// Celular: va en la columna inferior de App (MapDock), apilada sobre la leyenda: nunca la tapa.
-// Escritorio: flota abajo al centro.
-const DOCK_POSITION = 'pointer-events-auto w-full max-w-[360px] sm:absolute sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 sm:z-[450] sm:w-max sm:min-w-[300px]'
+// Celular y tablet (< 1024 px): va en la columna inferior de App (map-dock), apilada sobre la leyenda.
+// Escritorio (≥ 1024 px): flota abajo al centro; más angosto, la tarjeta centrada alcanza a la leyenda.
+const DOCK_POSITION = 'pointer-events-auto w-full max-w-[360px] lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:bottom-6 lg:z-[450] lg:w-max lg:min-w-[300px]'
 
 const MAX_ICONS = 5
 
